@@ -51,13 +51,12 @@ features = [
 X = btc[features]
 y = btc["Target"]
 
-# split into training and testing sets
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42,  # test_size=0.2 meanis 20% test and 80% training
-)
+# random splitting was a bad idea so spliting this way
+split_index = int(len(btc) * 0.8)
+X_train = X.iloc[:split_index]
+X_test = X.iloc[split_index:]
+y_train = y.iloc[:split_index]
+y_test = y.iloc[split_index:]
 
 print(f"Training on {len(X_train)} days")
 print(f"Testing on {len(X_test)} days")
